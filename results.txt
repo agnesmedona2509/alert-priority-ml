@@ -1,0 +1,34 @@
+Alerts: 1000 made-up | train 800 | test 200
+
+1. Results on the test set (alerts the models never saw)
+Always the common label   accuracy 0.42 | P1 precision 0.00 recall 0.00 | macro F1 0.20
+Hand-written rules        accuracy 0.55 | P1 precision 0.62 recall 0.62 | macro F1 0.56
+Decision tree (depth 3)   accuracy 0.65 | P1 precision 0.76 recall 0.51 | macro F1 0.64
+Logistic regression       accuracy 0.79 | P1 precision 0.79 recall 0.81 | macro F1 0.79
+
+2. Logistic regression: confusion matrix (rows = true, columns = predicted)
+          P1    P2    P3
+  P1     30     7     0
+  P2      8    60    11
+  P3      0    17    67
+
+3. Is the test result luck? 5-fold cross-validation, accuracy
+Decision tree (depth 3)   mean 0.63 | lowest 0.60 | highest 0.67
+Logistic regression       mean 0.75 | lowest 0.70 | highest 0.79
+
+4. Overfitting check: decision tree depth against accuracy
+depth   train   test
+    1   0.56   0.53
+    2   0.59   0.58
+    3   0.66   0.65
+    5   0.75   0.72
+    8   0.88   0.69
+   12   0.97   0.67
+
+5. What the depth-3 tree used (importance, 0 to 1)
+customer_facing    0.38
+service_tier       0.34
+alerts_in_group    0.26
+error_rate         0.03
+off_hours          0.00
+has_runbook        0.00
